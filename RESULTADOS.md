@@ -79,7 +79,50 @@ Mismos 5 comienzos y mismo sorteo en cada momento (temperatura 0,8, semilla fija
 - La especie es un pez de la familia Characidae en el orden de los Characiformes. Conocida por el río Characiformes. Es un pez de mar
 - El partido político de origen español, la lucha del PSV y el triunfo electoral al gobierno de José Luis García Guzmán y Sánchez en las elecciones generales de 1936, fue elegido como el mejor candidato a la alcal
 
-> **Pendiente:** juzgar si cumple el criterio de terminado («con 5 comienzos, al menos 3 continuaciones legibles y gramaticalmente razonables»). Se hará en la etapa 6.
+### Evaluación (etapa 6)
+
+**Criterio:** «con 5 comienzos, al menos 3 continuaciones legibles y gramaticalmente razonables». Cuenta que la frase se entienda como español correcto, no que diga la verdad.
+
+**Cómo se evaluó:** el modelo con mejor error de examen (paso 14.500), 3 sorteos por comienzo (`uv run scripts/probar.py`). Un comienzo aprueba si al menos 2 de sus 3 sorteos son correctos. ✓ = legible y gramatical; ✗ = no.
+
+| Comienzo | Temperatura 0,8 | ¿Aprueba? | Temperatura 0,6 | ¿Aprueba? |
+|---|---|---|---|---|
+| La ciudad de | ✓ ✓ ✓ | Sí | ✓ ✓ ✓ | Sí |
+| El río | ✓ ✗ ✗ | No | ✗ ✗ ✗ | No |
+| En el año 1950, | ✗ ✗ ✓ | No | ✓ ✗ ✓ | Sí |
+| La especie | ✗ ✓ ✗ | No | ✓ ✓ ✗ | Sí |
+| El partido político | ✗ ✗ ✗ | No | ✓ ✓ ✗ | Sí |
+| **Total** | | **1 de 5** | | **4 de 5** |
+
+**Veredicto: todavía no se da por cumplido.** A temperatura 0,6 aprueba, pero no es un resultado sólido:
+1. **La temperatura de 0,6 se eligió después de ver que 0,8 suspendía.** Es ajustar el examen hasta aprobar. La forma de evaluar tiene que fijarse antes de mirar los resultados.
+2. **3 sorteos por comienzo son muy pocos.** Con el único sorteo fijo del registro de entrenamiento, a 0,8 habría aprobado 3 o 4 de 5. La suerte pesa demasiado.
+3. **Bajar la temperatura cambia un fallo por otro:** menos frases rotas, pero más bucles («entre los ríos Tamayo y Tamayo», «en Kirk, Kirk, Kirk»).
+
+**Fallos típicos observados:**
+- Repeticiones en bucle.
+- Frases bien construidas sin sentido: «uno de los mamíferos más grandes de la familia de los mamíferos».
+- Palabras inventadas: «vicealdemo».
+- Saltos de tema.
+- Moldes de Wikipedia copiados casi literalmente: «La especie fue descrita por... y publicado en...».
+
+**Patrón revelador:** «La ciudad de» aprueba siempre y «El río» suspende siempre. Wikipedia tiene miles de artículos de municipios casi iguales y el modelo ha aprendido ese molde. De ríos ha visto menos. **Escribe bien justo lo que más ha visto.**
+
+**Para la próxima evaluación,** fijada antes de entrenar: temperatura 0,7, 5 sorteos por comienzo, y un comienzo aprueba con 3 de 5.
+
+### Mejoras posibles, por impacto esperado
+
+1. **Más texto.** Usar los 12 trozos de Wikipedia que quedan, unos 300 M trozos distintos, lo que pide Chinchilla para 13,8 M parámetros. Ataca la causa de fondo de los bucles y los moldes.
+2. **Sortear mejor, sin reentrenar.**
+   - **top-p:** sortear solo entre los trozos razonablemente probables. Corta las palabras inventadas.
+   - **Penalización por repetir:** frena los bucles.
+
+   Es práctica estándar en todos los modelos, aunque maquilla síntomas más que causas.
+3. **Limpiar mejor el texto.** Quitar las frases con huecos de plantilla y reducir los artículos casi idénticos generados en serie.
+4. **Textos de otro tipo** (clásicos de dominio público): más variedad de estilo y diálogo.
+5. **Un modelo algo más grande**, pero solo después de añadir texto. Con el texto actual memorizaría antes.
+
+**Lo que no hay que esperar a este tamaño,** ni con todas las mejoras: que diga cosas verdaderas o que mantenga el sentido durante un párrafo largo. Lo realista es que escriba frases gramaticales y coherentes dentro de cada frase.
 
 ### Qué pasó durante el entrenamiento
 
