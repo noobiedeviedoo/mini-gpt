@@ -1,0 +1,495 @@
+{
+ "config": {
+  "vocab": 8000,
+  "contexto": 256,
+  "n_capas": 6,
+  "n_cabezas": 6,
+  "n_embd": 384,
+  "dropout": 0.1
+ },
+ "tipo": "float16",
+ "parametros": {
+  "emb_trozo.weight": {
+   "forma": [
+    8000,
+    384
+   ],
+   "inicio": 0
+  },
+  "emb_posicion.weight": {
+   "forma": [
+    256,
+    384
+   ],
+   "inicio": 3072000
+  },
+  "bloques.0.norma1.weight": {
+   "forma": [
+    384
+   ],
+   "inicio": 3170304
+  },
+  "bloques.0.norma1.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 3170688
+  },
+  "bloques.0.atencion.qkv.weight": {
+   "forma": [
+    1152,
+    384
+   ],
+   "inicio": 3171072
+  },
+  "bloques.0.atencion.qkv.bias": {
+   "forma": [
+    1152
+   ],
+   "inicio": 3613440
+  },
+  "bloques.0.atencion.proyeccion.weight": {
+   "forma": [
+    384,
+    384
+   ],
+   "inicio": 3614592
+  },
+  "bloques.0.atencion.proyeccion.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 3762048
+  },
+  "bloques.0.norma2.weight": {
+   "forma": [
+    384
+   ],
+   "inicio": 3762432
+  },
+  "bloques.0.norma2.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 3762816
+  },
+  "bloques.0.mlp.red.0.weight": {
+   "forma": [
+    1536,
+    384
+   ],
+   "inicio": 3763200
+  },
+  "bloques.0.mlp.red.0.bias": {
+   "forma": [
+    1536
+   ],
+   "inicio": 4353024
+  },
+  "bloques.0.mlp.red.2.weight": {
+   "forma": [
+    384,
+    1536
+   ],
+   "inicio": 4354560
+  },
+  "bloques.0.mlp.red.2.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 4944384
+  },
+  "bloques.1.norma1.weight": {
+   "forma": [
+    384
+   ],
+   "inicio": 4944768
+  },
+  "bloques.1.norma1.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 4945152
+  },
+  "bloques.1.atencion.qkv.weight": {
+   "forma": [
+    1152,
+    384
+   ],
+   "inicio": 4945536
+  },
+  "bloques.1.atencion.qkv.bias": {
+   "forma": [
+    1152
+   ],
+   "inicio": 5387904
+  },
+  "bloques.1.atencion.proyeccion.weight": {
+   "forma": [
+    384,
+    384
+   ],
+   "inicio": 5389056
+  },
+  "bloques.1.atencion.proyeccion.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 5536512
+  },
+  "bloques.1.norma2.weight": {
+   "forma": [
+    384
+   ],
+   "inicio": 5536896
+  },
+  "bloques.1.norma2.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 5537280
+  },
+  "bloques.1.mlp.red.0.weight": {
+   "forma": [
+    1536,
+    384
+   ],
+   "inicio": 5537664
+  },
+  "bloques.1.mlp.red.0.bias": {
+   "forma": [
+    1536
+   ],
+   "inicio": 6127488
+  },
+  "bloques.1.mlp.red.2.weight": {
+   "forma": [
+    384,
+    1536
+   ],
+   "inicio": 6129024
+  },
+  "bloques.1.mlp.red.2.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 6718848
+  },
+  "bloques.2.norma1.weight": {
+   "forma": [
+    384
+   ],
+   "inicio": 6719232
+  },
+  "bloques.2.norma1.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 6719616
+  },
+  "bloques.2.atencion.qkv.weight": {
+   "forma": [
+    1152,
+    384
+   ],
+   "inicio": 6720000
+  },
+  "bloques.2.atencion.qkv.bias": {
+   "forma": [
+    1152
+   ],
+   "inicio": 7162368
+  },
+  "bloques.2.atencion.proyeccion.weight": {
+   "forma": [
+    384,
+    384
+   ],
+   "inicio": 7163520
+  },
+  "bloques.2.atencion.proyeccion.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 7310976
+  },
+  "bloques.2.norma2.weight": {
+   "forma": [
+    384
+   ],
+   "inicio": 7311360
+  },
+  "bloques.2.norma2.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 7311744
+  },
+  "bloques.2.mlp.red.0.weight": {
+   "forma": [
+    1536,
+    384
+   ],
+   "inicio": 7312128
+  },
+  "bloques.2.mlp.red.0.bias": {
+   "forma": [
+    1536
+   ],
+   "inicio": 7901952
+  },
+  "bloques.2.mlp.red.2.weight": {
+   "forma": [
+    384,
+    1536
+   ],
+   "inicio": 7903488
+  },
+  "bloques.2.mlp.red.2.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 8493312
+  },
+  "bloques.3.norma1.weight": {
+   "forma": [
+    384
+   ],
+   "inicio": 8493696
+  },
+  "bloques.3.norma1.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 8494080
+  },
+  "bloques.3.atencion.qkv.weight": {
+   "forma": [
+    1152,
+    384
+   ],
+   "inicio": 8494464
+  },
+  "bloques.3.atencion.qkv.bias": {
+   "forma": [
+    1152
+   ],
+   "inicio": 8936832
+  },
+  "bloques.3.atencion.proyeccion.weight": {
+   "forma": [
+    384,
+    384
+   ],
+   "inicio": 8937984
+  },
+  "bloques.3.atencion.proyeccion.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 9085440
+  },
+  "bloques.3.norma2.weight": {
+   "forma": [
+    384
+   ],
+   "inicio": 9085824
+  },
+  "bloques.3.norma2.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 9086208
+  },
+  "bloques.3.mlp.red.0.weight": {
+   "forma": [
+    1536,
+    384
+   ],
+   "inicio": 9086592
+  },
+  "bloques.3.mlp.red.0.bias": {
+   "forma": [
+    1536
+   ],
+   "inicio": 9676416
+  },
+  "bloques.3.mlp.red.2.weight": {
+   "forma": [
+    384,
+    1536
+   ],
+   "inicio": 9677952
+  },
+  "bloques.3.mlp.red.2.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 10267776
+  },
+  "bloques.4.norma1.weight": {
+   "forma": [
+    384
+   ],
+   "inicio": 10268160
+  },
+  "bloques.4.norma1.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 10268544
+  },
+  "bloques.4.atencion.qkv.weight": {
+   "forma": [
+    1152,
+    384
+   ],
+   "inicio": 10268928
+  },
+  "bloques.4.atencion.qkv.bias": {
+   "forma": [
+    1152
+   ],
+   "inicio": 10711296
+  },
+  "bloques.4.atencion.proyeccion.weight": {
+   "forma": [
+    384,
+    384
+   ],
+   "inicio": 10712448
+  },
+  "bloques.4.atencion.proyeccion.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 10859904
+  },
+  "bloques.4.norma2.weight": {
+   "forma": [
+    384
+   ],
+   "inicio": 10860288
+  },
+  "bloques.4.norma2.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 10860672
+  },
+  "bloques.4.mlp.red.0.weight": {
+   "forma": [
+    1536,
+    384
+   ],
+   "inicio": 10861056
+  },
+  "bloques.4.mlp.red.0.bias": {
+   "forma": [
+    1536
+   ],
+   "inicio": 11450880
+  },
+  "bloques.4.mlp.red.2.weight": {
+   "forma": [
+    384,
+    1536
+   ],
+   "inicio": 11452416
+  },
+  "bloques.4.mlp.red.2.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 12042240
+  },
+  "bloques.5.norma1.weight": {
+   "forma": [
+    384
+   ],
+   "inicio": 12042624
+  },
+  "bloques.5.norma1.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 12043008
+  },
+  "bloques.5.atencion.qkv.weight": {
+   "forma": [
+    1152,
+    384
+   ],
+   "inicio": 12043392
+  },
+  "bloques.5.atencion.qkv.bias": {
+   "forma": [
+    1152
+   ],
+   "inicio": 12485760
+  },
+  "bloques.5.atencion.proyeccion.weight": {
+   "forma": [
+    384,
+    384
+   ],
+   "inicio": 12486912
+  },
+  "bloques.5.atencion.proyeccion.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 12634368
+  },
+  "bloques.5.norma2.weight": {
+   "forma": [
+    384
+   ],
+   "inicio": 12634752
+  },
+  "bloques.5.norma2.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 12635136
+  },
+  "bloques.5.mlp.red.0.weight": {
+   "forma": [
+    1536,
+    384
+   ],
+   "inicio": 12635520
+  },
+  "bloques.5.mlp.red.0.bias": {
+   "forma": [
+    1536
+   ],
+   "inicio": 13225344
+  },
+  "bloques.5.mlp.red.2.weight": {
+   "forma": [
+    384,
+    1536
+   ],
+   "inicio": 13226880
+  },
+  "bloques.5.mlp.red.2.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 13816704
+  },
+  "norma_final.weight": {
+   "forma": [
+    384
+   ],
+   "inicio": 13817088
+  },
+  "norma_final.bias": {
+   "forma": [
+    384
+   ],
+   "inicio": 13817472
+  }
+ }
+}

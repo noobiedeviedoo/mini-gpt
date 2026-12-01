@@ -148,13 +148,44 @@ class MiniGPT(nn.Module):
         return puntuaciones, loss
 
     @torch.no_grad()
-    def generar(self, ids: torch.Tensor, n_nuevos: int, temperatura: float = 1.0) -> torch.Tensor:
-        """Escribe n_nuevos trozos, uno a uno: adivina, añade y vuelve a adivinar."""
+    def generar(
+        self,
+        ids: torch.Tensor,
+        n_nuevos: int,
+        temperatura: float = 1.0,
+        top_p: float = 1.0,
+        penalizacion: float = 1.0,
+    ) -> torch.Tensor:
+        """Escribe n_nuevos trozos, uno a uno: adivina, añade y vuelve a adivinar.
+
+        Con top_p=1.0 y penalizacion=1.0 es el sorteo simple, sin ayudas.
+        """
         for _ in range(n_nuevos):
             ventana = ids[:, -self.config.contexto :]  # solo cabe el contexto
             puntuaciones, _ = self(ventana)
-            # Temperatura: < 1 más prudente y repetitivo, > 1 más creativo y caótico.
-            prob = F.softmax(puntuaciones[:, -1, :] / temperatura, dim=-1)
+            p = puntuaciones[:, -1, :].float()
+
+            # 1. Penalización por repetir (artículo CTRL, 2019): los trozos que ya
+            #    están en el texto pierden fuerza. Dividir una puntuación positiva
+            #    o multiplicar una negativa la baja en los dos casos.
+            if penalizacion != 1.0:
+                previas = p.gather(1, ventana)
+                previas = torch.where(previas > 0, previas / penalizacion, previas * penalizacion)
+                p = p.scatter(1, ventana, previas)
+
+            # 2. Temperatura: < 1 más prudente y repetitivo, > 1 más creativo y caótico.
+            prob = F.softmax(p / temperatura, dim=-1)
+
+            # 3. Top-p: de más a menos probable, se quedan los trozos justos para
+            #    sumar top_p; el resto (la "cola" de improbables) queda fuera.
+            if top_p < 1.0:
+                orden, indices = prob.sort(dim=-1, descending=True)
+                acumulada = orden.cumsum(dim=-1)
+                fuera = acumulada - orden > top_p  # el primero siempre se queda
+                orden = orden.masked_fill(fuera, 0.0)
+                prob = torch.zeros_like(prob).scatter(1, indices, orden)
+                prob = prob / prob.sum(dim=-1, keepdim=True)
+
             siguiente = torch.multinomial(prob, num_samples=1)  # sorteo según probabilidad
             ids = torch.cat([ids, siguiente], dim=1)
         return ids

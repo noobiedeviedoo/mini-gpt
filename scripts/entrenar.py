@@ -17,6 +17,9 @@ Cada --cada pasos se hace "evaluación":
 Uso:
   uv run scripts/entrenar.py                 # entrenamiento completo
   uv run scripts/entrenar.py --reanudar      # sigue desde datos/puntos/ultimo.pt
+  uv run scripts/entrenar.py --train train2.bin \
+      --metricas portfolio/metricas/entrenamiento2.jsonl --puntos datos/puntos2
+                                             # entrenamiento 2: otro texto, mismo examen
 """
 
 import argparse
@@ -57,6 +60,8 @@ def argumentos() -> argparse.Namespace:
     p.add_argument("--lotes-eval", type=int, default=50, help="lotes para medir el error medio")
     p.add_argument("--sin-compilar", action="store_true", help="no usar torch.compile")
     p.add_argument("--reanudar", action="store_true")
+    p.add_argument("--train", default="train.bin", help="datos de entrenamiento en datos/")
+    p.add_argument("--val", default="val.bin", help="datos de examen en datos/")
     p.add_argument("--metricas", type=Path, default=RAIZ / "portfolio" / "metricas" / "entrenamiento.jsonl")
     p.add_argument("--puntos", type=Path, default=DATOS / "puntos")
     return p.parse_args()
@@ -80,11 +85,11 @@ def main() -> None:
 
     c = Config()
     tok = Tokenizer.from_file(str(DATOS / "tokenizador.json"))
-    # Se cargan enteros en memoria (son ~55 MB). Leerlos del disco con
+    # Se cargan enteros en memoria (55 MB el 1; 2,2 GB el 2). Leerlos del disco con
     # np.memmap provocó un cierre de golpe (segfault) en el primer entrenamiento.
     datos = {
-        "train": np.fromfile(DATOS / "train.bin", dtype=np.uint16),
-        "val": np.fromfile(DATOS / "val.bin", dtype=np.uint16),
+        "train": np.fromfile(DATOS / a.train, dtype=np.uint16),
+        "val": np.fromfile(DATOS / a.val, dtype=np.uint16),
     }
 
     def lote(parte: str) -> tuple[torch.Tensor, torch.Tensor]:

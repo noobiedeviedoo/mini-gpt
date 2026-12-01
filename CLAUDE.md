@@ -31,7 +31,7 @@ Después, resúmeme en pocas líneas dónde estamos y qué toca, y sigue con la 
 - **Entorno:** Python 3.12 con `uv` (`uv run scripts/...`; para dependencias, `uv add`). PyTorch con CUDA.
 - **Gráfica:** RTX 3080 (10 GB).
   - En el día a día, su memoria está fijada a 810 MHz (servicio `nvidia-memoria-minima`, para evitar cortes de sonido). Así, entrenar va a unos 550 ms por paso.
-  - Con **Super+G** (modo rendimiento) va a unos **45 ms por paso**. Pídeme que lo pulse antes de entrenar.
+  - Con **Super+G** (modo rendimiento) va a unos **45 ms por paso**: el entrenamiento 3 (60.000 pasos) duró 46 min. Pídeme que lo pulse antes de entrenar. Se sabe en qué modo está con `nvidia-smi --query-gpu=clocks.mem --format=csv`: 810 MHz es el modo normal.
   - Cambiar de modo coincidió una vez con un cuelgue de la gráfica (BAR1, Resizable BAR desactivado), así que no lo cambies tú.
 - **Lanzar un entrenamiento desacoplado de la sesión:**
   `PYTHONUNBUFFERED=1 setsid nohup uv run scripts/entrenar.py > datos/entrenamiento.log 2>&1 < /dev/null &`
@@ -39,7 +39,18 @@ Después, resúmeme en pocas líneas dónde estamos y qué toca, y sigue con la 
   - Para pararlo, no uses `pkill -f` con un patrón que aparezca en tu propio comando, porque se mata a sí mismo. Usa `pgrep` y luego `kill <pid>`.
   - Para continuar desde el último punto guardado: `--reanudar`.
 - **Datos:** los `.bin` se cargan enteros en memoria con `np.fromfile`. Con `np.memmap` hubo un *segfault*.
-- **La carpeta `datos/` está fuera de git**, por tamaño. Contiene la muestra, el tokenizador, `train.bin`/`val.bin`, los modelos en `datos/puntos/` (`paso0.pt`, `mejor.pt`, `ultimo.pt`) y `entrenamiento.log`. Se regenera con `preparar_muestra.py` → `entrenar_tokenizador.py` → `preparar_datos.py` → `entrenar.py`.
+- **La carpeta `datos/` está fuera de git**, por tamaño:
+  - **Entrenamiento 1:** `muestra.txt`, `tokenizador.json`, `train.bin`/`val.bin` y `puntos/`. Se regenera con `preparar_muestra.py` → `entrenar_tokenizador.py` → `preparar_datos.py` → `entrenar.py`.
+  - **Entrenamientos 2 y 3:** `crudo/` (los 13 trozos de Wikipedia, 3,3 GB), `corpus.txt` (4,2 GB), `train2.bin` (2,2 GB), `puntos2/` y `puntos3/`. Se regenera con `preparar_corpus.py` → `preparar_datos.py --entrada corpus.txt --train train2.bin --examen 0`.
+  - **El examen de todos es `val.bin`** (trozo 4). Por eso `preparar_corpus.py` deja fuera el trozo 4.
+  - **El mismo tokenizador para todos,** para que los errores sean comparables. Si se cambia, los errores dejan de serlo.
 - **El registro de cada entrenamiento** (errores y textos cada 500 pasos) va a `portfolio/metricas/`, que sí está en git. Para un entrenamiento nuevo, usa otro archivo (`--metricas`) y otra carpeta de puntos (`--puntos`), para no pisar el anterior.
-- **Probar el modelo:** `uv run scripts/probar.py` (los 5 comienzos fijos) o `uv run scripts/probar.py "texto" -t 0.7 -n 5`.
+- **Modelo bueno:** el del entrenamiento 3, `datos/puntos3/mejor.pt`.
+- **Probar un modelo:** `uv run scripts/probar.py --puntos puntos3` (los 5 comienzos fijos, 5 sorteos, temperatura 0,7, top-p 0,9 y penalización 1,2). Sin ayudas: `--top-p 1 --penalizacion 1`. Al evaluar, dar siempre las dos notas y guardar los textos en `portfolio/metricas/evaluacionN_*.txt`.
+- **Comparar modelos por el error:** examinarlos con `val.bin` y con un trozo de `train2.bin`. El examen solo favorece al modelo 1, porque sale de su mismo trozo de Wikipedia.
+- **Demo web:**
+  - `uv run scripts/exportar_web.py` saca el modelo a `web/modelo/` (pesos fp16, tokenizador, evolución) y crea los casos de prueba.
+  - El motor en JavaScript está en `web/motor/` (ver su `LEEME.md`). Se comprueba contra PyTorch con `node web/motor/pruebas/prueba.mjs`.
+  - Si se cambia el modelo, hay que volver a exportar y a pasar la prueba.
+  - La página la construye la fábrica (`/fabrica:encargo`, que solo arranca el usuario); la fábrica trabaja con sus propias ramas y commits.
 - **`portfolio/`** es lo que leerá la web del portfolio: `ficha.json`, `bitacora.md` y `metricas/`. El repo es público y lleva el tema `portfolio` en GitHub.

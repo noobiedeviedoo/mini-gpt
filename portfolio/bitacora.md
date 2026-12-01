@@ -53,3 +53,48 @@
 - **Si `datos/` se pierde,** se regenera así: `preparar_muestra.py` → `entrenar_tokenizador.py` → `preparar_datos.py` → `entrenar.py`, todos con `uv run scripts/...`.
 - **Probar el modelo:** `uv run scripts/probar.py` (o con un comienzo propio, por ejemplo `uv run scripts/probar.py "Madrid es"`).
 - **Antes de entrenar,** pulsar Super+G (modo rendimiento): 45 ms por paso frente a 550. Lanzar con `PYTHONUNBUFFERED=1` para ver el registro al momento.
+
+## 2026-12-01: Ayudas al sorteo, entrenamientos 2 y 3, y motor web
+
+### Qué se hizo
+- **Ayudas al sorteo:** top-p y penalización por repetir en `generar` (`scripts/modelo.py`) y en `scripts/probar.py`. Se evaluó el modelo 1 sin ayudas, con solo top-p y con las dos: aprueba 2, 3 y 4 de 5 comienzos.
+- **Entrenamiento 2:** toda Wikipedia en español (menos el trozo del examen) con limpieza nueva: fuera los huecos de plantilla y límite a los artículos en serie. Son 1.117 M trozos, preparados con `scripts/preparar_corpus.py`. Mismo modelo y mismos 15.000 pasos que el 1, en 12 minutos.
+- **Entrenamiento 3:** lo mismo que el 2, pero con 60.000 pasos, en 46 minutos. Error 3,13 en todas partes (el modelo 1: 3,27 en su examen y 3,42 fuera). **Cumple el criterio 1**: 3 de 5 sin ayudas y 4 de 5 con ayudas.
+- **Motor web:** `scripts/exportar_web.py` saca el modelo a `web/modelo/`. En `web/motor/` está el tokenizador, el modelo y el sorteo en JavaScript, sin librerías. Comprobado contra PyTorch: mismo troceo y mismas puntuaciones (diferencia de 0,00002). Escribe 40 trozos en 0,64 s.
+- Todo el detalle está en [RESULTADOS.md](../RESULTADOS.md).
+
+### Decisiones
+- Ayudas al sorteo: top-p 0,9 y penalización 1,2, fijados antes de evaluar. Cada modelo tiene dos notas: sin ayudas y con ayudas.
+- Para comparar entrenamientos, se mantienen el tokenizador y el examen. El trozo 4 se queda fuera del texto de entrenamiento.
+- Tras el entrenamiento 2 se probó primero dar más trabajo al modelo (entrenamiento 3) y no mezclar fuentes. La mezcla queda como mejora futura.
+- Demo con motor propio en JavaScript y cuatro partes: continuar texto, probabilidades, mapa de atención y evolución del entrenamiento. La página la hace la fábrica.
+
+### Problemas y cómo se resolvieron
+- **El entrenamiento 2 parecía peor que el 1 en el examen** (3,28 frente a 3,26). El examen salía del mismo trozo de Wikipedia que el texto del modelo 1, que «jugaba en casa». Se comprobó examinando a los dos modelos en los dos tipos de texto.
+- **Mi conclusión de ayer era solo medio cierta.** Dije «más texto antes que más tiempo», pero con el mismo trabajo el texto nuevo apenas mejoró. Lo que funcionó fue más trabajo con texto nuevo.
+- **Preparar 4,2 GB de texto sin llenar la memoria:** `preparar_datos.py` ahora trocea por bloques y escribe sobre la marcha. Se comprobó que con la muestra da exactamente los mismos archivos que antes.
+
+### Qué hay que entender de esto
+- **Un modelo «sabe» más de lo que parece.** Tras «el primer vice» daba un 95 % a «presidente», pero el sorteo eligió algo del 1,4 % y salió «vicealdemo». Top-p corta esa cola de trozos improbables.
+- **Los bucles no son mala suerte:** el modelo cree de verdad que toca repetir (un 66 % a repetir «Tamayo»). Solo la penalización los frena. Top-p solo, de hecho, los empeora.
+- **Ninguna ayuda al sorteo hace al modelo más listo.** Solo elige mejor entre lo que ya sabe.
+- **Un examen tiene que ser neutral.** Si se parece más al texto de un modelo que al de otro, favorece a ese modelo aunque no haya visto sus preguntas.
+- **Memorizar moldes da puntos fáciles en pruebas pequeñas.** El modelo 1 escribía bien «La ciudad de» porque se sabía de memoria miles de artículos de municipios casi iguales.
+- **El error sobre millones de trozos es más fiable que leer 25 frases.** Una mejora de 26 a 23 «opciones de duda» casi no se nota en 25 frases.
+- **Con el mismo trabajo, releer texto vale casi lo mismo que texto nuevo** (al menos hasta ~10 veces). Lo que mejora el modelo es más trabajo. Ahora el límite es su tamaño.
+- **Ejecutar un modelo es mucho más barato que entrenarlo:** 13,8 M parámetros caben en 28 MB y escriben en menos de un segundo en JavaScript puro.
+
+### Siguiente
+Encargar a la fábrica la página de la demo con `/fabrica:encargo` (texto propuesto en la sesión), usando `web/motor/`.
+
+### Punto de partida para la próxima sesión
+- **Modelo de la demo:** `datos/puntos3/mejor.pt` (paso 57.000), exportado a `web/modelo/` con `uv run scripts/exportar_web.py`.
+- **Comprobar el motor:** `node web/motor/pruebas/prueba.mjs`.
+- **Solo en el ordenador** (`datos/`, fuera de git):
+  - `corpus.txt` (4,2 GB);
+  - `train2.bin` (2,2 GB, usado por los entrenamientos 2 y 3);
+  - los puntos guardados en `puntos/`, `puntos2/` y `puntos3/`;
+  - los registros `entrenamiento*.log`.
+
+  Se regeneran con `preparar_corpus.py` → `preparar_datos.py --entrada corpus.txt --train train2.bin --examen 0` → `entrenar.py --train train2.bin --pasos 60000 --cada 1000 ...`.
+- **Probar un modelo:** `uv run scripts/probar.py --puntos puntos3`. Por defecto usa las ayudas; sin ayudas: `--top-p 1 --penalizacion 1`.

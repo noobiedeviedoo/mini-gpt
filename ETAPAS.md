@@ -59,6 +59,7 @@ Todas las etapas sirven para hacer posible ese «adivinar y corregir».
 ### 8. Llevarlo a la web
 - **Qué:** exportar el modelo a un formato que funcione en el navegador y montar la demo.
 - **Por qué:** es el segundo criterio de «terminado». Que corra en el navegador de quien lo visita es gratis, y además deja enseñar cómo funciona por dentro: las probabilidades de cada trozo y la atención.
+- **En este proyecto:** `scripts/exportar_web.py` saca los pesos en media precisión (27,6 MB), y `web/motor/` repite en JavaScript las cuentas del modelo, comprobadas contra PyTorch.
 
 ## Lo que hacen los modelos grandes y aquí no
 
