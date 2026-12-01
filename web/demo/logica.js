@@ -69,3 +69,14 @@ export function construirCurva(datos, { ancho, alto, margen, desdePaso = 0 }) {
     vista.map((d, i) => `${i === 0 ? "M" : "L"}${x(d.paso).toFixed(1)} ${y(d[clave]).toFixed(1)}`).join(" ");
   return { train: ruta("loss_train"), val: ruta("loss_val"), x, y, yMin, yMax, pasoMin, pasoMax };
 }
+
+/**
+ * Separa los espacios del principio de un trozo: " río" -> {espacios: " ", resto: "río"}.
+ * Así el espacio se escribe fuera del botón y una línea nunca empieza con un hueco visible.
+ * Si el trozo son solo espacios, no se separa nada (el botón conserva algo que tocar).
+ */
+export function separarEspacioInicial(trozo) {
+  const resto = trozo.replace(/^ +/, "");
+  if (resto === "") return { espacios: "", resto: trozo };
+  return { espacios: trozo.slice(0, trozo.length - resto.length), resto };
+}

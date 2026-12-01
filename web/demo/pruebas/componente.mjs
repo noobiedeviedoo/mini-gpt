@@ -73,6 +73,24 @@ await prueba("el modelo no se descarga al cargar: solo se pide desde cargarModel
   assert.doesNotMatch(cuerpoConectado, /cargarModelo|MiniGPT\.cargar/);
 });
 
+await prueba("la interfaz tiene las tres secciones numeradas y los textos pedidos", () => {
+  const plantilla = fuente.slice(fuente.indexOf("const PLANTILLA"), fuente.indexOf("class MiniGPTDemo"));
+  for (const texto of [
+    "Escribe un comienzo", "Escribe aquí lo que quieras…", "o prueba un ejemplo:",
+    "Lo que ha escrito el modelo", "Toca cualquier trozo para ver qué pasó por dentro",
+    "¿Qué opciones tenía?", "¿En qué se fijaba?", "El modelo tiene 6 capas, una encima de otra",
+  ]) assert.ok(plantilla.includes(texto), `falta: ${texto}`);
+  assert.equal((plantilla.match(/class="numero"/g) ?? []).length, 3);
+  assert.match(fuente, /Por dentro: cómo eligió «/);
+  assert.doesNotMatch(plantilla, /id="capa"|type="range"[^>]*id="capa"/); // la capa se elige con botones 1 a 6
+  assert.equal((plantilla.match(/<h1/g) ?? []).length, 0, "el h1 lo pone la página que lo contiene");
+});
+
+await prueba("la curva distingue el error de entrenamiento del de validación", () => {
+  assert.match(fuente, /\.linea-train \{[^}]*stroke: var\(--acento2\)/);
+  assert.match(fuente, /\.linea-val \{[^}]*stroke: var\(--acento\)/);
+});
+
 if (fallos) {
   console.log(`\n${fallos} prueba(s) fallan`);
   process.exit(1);

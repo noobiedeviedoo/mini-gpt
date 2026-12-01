@@ -15,7 +15,7 @@ Componente web (sin librerías) con cuatro partes: escribir, probabilidades, map
 
 ## Colores y fuentes
 
-Variables CSS en la etiqueta o en un ancestro: `--mgd-fondo`, `--mgd-superficie`, `--mgd-borde`, `--mgd-texto`, `--mgd-texto-suave`, `--mgd-acento`, `--mgd-acento-texto`, `--mgd-error`, `--mgd-fuente-titulo`, `--mgd-fuente-texto`, `--mgd-fuente-codigo`.
+Variables CSS en la etiqueta o en un ancestro: `--mgd-fondo`, `--mgd-superficie`, `--mgd-borde`, `--mgd-texto`, `--mgd-texto-suave`, `--mgd-acento`, `--mgd-acento-texto`, `--mgd-acento-2` (línea del error de entrenamiento), `--mgd-error`, `--mgd-fuente-titulo`, `--mgd-fuente-texto`, `--mgd-fuente-codigo`.
 
 El componente usa Shadow DOM: no toca los estilos de la página ni los recibe.
 

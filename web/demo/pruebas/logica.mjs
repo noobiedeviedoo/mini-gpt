@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { Tokenizador } from "../../motor/tokenizador.js";
 import { MiniGPT } from "../../motor/gpt.js";
 import { generar } from "../../motor/generar.js";
-import { mediaCabezas, relativoAlMaximo, mayores, porcentaje, mostrarTrozo, miles, construirCurva } from "../logica.js";
+import { mediaCabezas, relativoAlMaximo, mayores, porcentaje, mostrarTrozo, miles, construirCurva, separarEspacioInicial } from "../logica.js";
 
 let fallos = 0;
 const prueba = (nombre, f) => {
@@ -128,6 +128,14 @@ prueba("la curva real del entrenamiento baja del paso 0 al 60.000", () => {
     }
   });
 }
+
+prueba("separarEspacioInicial saca los espacios del principio y respeta el resto", () => {
+  assert.deepEqual(separarEspacioInicial(" río"), { espacios: " ", resto: "río" });
+  assert.deepEqual(separarEspacioInicial("  a b"), { espacios: "  ", resto: "a b" });
+  assert.deepEqual(separarEspacioInicial("río "), { espacios: "", resto: "río " });
+  assert.deepEqual(separarEspacioInicial(" "), { espacios: "", resto: " " });
+  assert.deepEqual(separarEspacioInicial("\n"), { espacios: "", resto: "\n" });
+});
 
 if (fallos) {
   console.log(`\n${fallos} prueba(s) fallan`);
