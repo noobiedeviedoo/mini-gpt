@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini-GPT: un modelo de lenguaje en español que funciona en tu navegador</title>
+  <meta name="description" content="Escribe el comienzo de un texto y mira cómo lo continúa un modelo de lenguaje pequeño entrenado desde cero. Se ejecuta entero en tu navegador.">
+  <style>
+    /* Estilos de esta página de prueba. El componente no toca los de la página que lo contiene. */
+    body { margin: 0; background: #0d0f14; }
+    main { max-width: 860px; margin: 0 auto; }
+    mini-gpt-demo {
+      /* Así se cambian colores y fuentes desde fuera (valores por defecto): */
+      --mgd-fondo: #0d0f14;
+      --mgd-texto: #e7e9ef;
+      --mgd-acento: #7fa6ee;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <mini-gpt-demo modelo="modelo"></mini-gpt-demo>
+    <noscript><p style="color:#e7e9ef;padding:16px">Esta demo necesita JavaScript.</p></noscript>
+  </main>
+  <script type="module" src="demo/mini-gpt-demo.js"></script>
+</body>
+</html>

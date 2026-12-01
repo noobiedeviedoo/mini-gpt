@@ -2,7 +2,18 @@
   "rama_produccion": "main",
   "url_produccion": "https://noobiedeviedoo.github.io/mini-gpt/",
   "comprobaciones": [
-    { "nombre": "motor", "comando": "node web/motor/pruebas/prueba.mjs" }
+    {
+      "nombre": "motor",
+      "comando": "node web/motor/pruebas/prueba.mjs"
+    },
+    {
+      "nombre": "demo-logica",
+      "comando": "node web/demo/pruebas/logica.mjs"
+    },
+    {
+      "nombre": "demo-componente",
+      "comando": "node web/demo/pruebas/componente.mjs"
+    }
   ],
   "vista_previa": {
     "comando": "python3 -m http.server 4173 --directory web",
