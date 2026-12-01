@@ -39,12 +39,14 @@ Demostrar en mi portfolio que conozco las bases de cómo funciona un modelo de l
 - 2026-12-01: El modelo bueno es el del entrenamiento 3 (60.000 pasos, 983 M trozos): cumple el criterio 1 (3 de 5 sin ayudas, 4 de 5 con ayudas) en 46 minutos de entrenamiento.
 - 2026-12-01: La demo funciona en el navegador con un motor propio en JavaScript (sin servidor ni librerías), con pesos en fp16 (27,6 MB). Enseña: continuar texto, probabilidades, mapa de atención y evolución del entrenamiento.
 - 2026-12-01: La página de la demo la construye la fábrica (`/fabrica:encargo`); el motor (`web/motor/`) lo hace Claude en la terminal.
+- 2026-12-01: La demo es un componente (`<mini-gpt-demo>`) para incrustar en la futura web del portfolio, con el aspecto de su diseño; no es una web propia. Lleva solo una página mínima de escaparate.
+- 2026-12-01: La demo se publica en GitHub Pages (`https://noobiedeviedoo.github.io/mini-gpt/`).
 
 ## Fases y estado
 1. Preparar los textos: hecha (100 MB de Wikipedia, tokenizador y reparto entrenamiento/examen)
 2. Entrenar el modelo: hecha (entrenamiento 1, ver RESULTADOS.md)
 3. Probarlo y ajustar: hecha (entrenamientos 2 y 3; el modelo 3 cumple el criterio 1)
-4. Demo web: en curso (motor en JavaScript hecho y comprobado; falta la página)
+4. Demo web: en curso (componente construido en la rama `fabrica/001-demo-web` y comprobado; falta revisarlo y publicarlo)
 
 ## Siguiente tarea
-Encargar a la fábrica la página de la demo (`/fabrica:encargo`), usando el motor de `web/motor/` (ver `web/motor/LEEME.md`).
+Probar la demo en local, pedir los últimos cambios (saltos de línea del texto y caché de versiones) y publicarla con `/fabrica:publicar`. Después, comprobar que se ve en GitHub Pages, también con bloqueador de anuncios.

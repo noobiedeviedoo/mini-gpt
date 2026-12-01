@@ -54,4 +54,8 @@ Después, resúmeme en pocas líneas dónde estamos y qué toca, y sigue con la 
   - El motor en JavaScript está en `web/motor/` (ver su `LEEME.md`). Se comprueba contra PyTorch con `node web/motor/pruebas/prueba.mjs`.
   - Si se cambia el modelo, hay que volver a exportar y a pasar la prueba.
   - La página la construye la fábrica (`/fabrica:encargo`, que solo arranca el usuario); la fábrica trabaja con sus propias ramas y commits.
+  - **Encargo en curso:** `001-demo-web` (rama `fabrica/001-demo-web`). Componente `<mini-gpt-demo>` en `web/demo/` y página mínima en `web/index.html`. Se publica en GitHub Pages con `.github/workflows/pages.yml` al pasar a `main` (`/fabrica:publicar`, que solo da el usuario).
+  - **Mientras haya un encargo abierto, todo se guarda en su rama**, también la documentación de cierre de sesión: si `main` avanza por su cuenta, `fabrica-publicar` se niega. La rama se sube con `fabrica-subir`; un hook bloquea el `git push` a mano, e incluso cualquier comando cuyo texto contenga esa palabra.
+  - **Nunca llamar `gpt.js` a un script:** los bloqueadores de anuncios lo bloquean (es el script de anuncios de Google) y la demo se queda en negro.
+  - **Para ver la demo en local,** sirve `web/` sin caché (cabecera `Cache-Control: no-store`), o el navegador mezcla archivos viejos y nuevos. Si el usuario dice que no ve nada, pídele la consola del navegador (F12) antes de suponer la causa.
 - **`portfolio/`** es lo que leerá la web del portfolio: `ficha.json`, `bitacora.md` y `metricas/`. El repo es público y lleva el tema `portfolio` en GitHub.
