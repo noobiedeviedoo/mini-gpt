@@ -18,6 +18,7 @@ Después, resúmeme en pocas líneas dónde estamos y qué toca, y sigue con la 
 - **Primero entender, luego hacer.** Antes de cada etapa o paso nuevo, explícame qué es y por qué, en lenguaje sencillo. Si hay opciones, mídelas con datos reales y enséñamelas; decido yo. Si pregunto un concepto, contéstalo a fondo antes de seguir.
 - **Juzgar resultados:** cuando haya que evaluar el modelo, júzgalo tú, de la forma más honesta posible, y explica qué lo mejoraría. Fija la forma de evaluar **antes** de ver los resultados.
 - **No guardar nada a mitad de sesión.** Ni commits ni push hasta cerrar la sesión. Escribir archivos sí, cuando lo pida la tarea.
+  - **Excepción: las ramas de la fábrica** (`fabrica/...`). Ahí la fábrica (constructor y scripts `fabrica-*`) hace los commits que necesite en cualquier momento. La norma sigue valiendo para `main` y para el trabajo fuera de la fábrica.
 - **Al cerrar la sesión** (la skill `/cerrar-sesion` aún no existe, así que se hace a mano):
   - añadir una entrada a `portfolio/bitacora.md`, con «Qué hay que entender de esto» y «Punto de partida para la próxima sesión»;
   - actualizar `PROYECTO.md` (decisiones con fecha, fases, siguiente tarea) y `RESULTADOS.md` si hubo entrenamiento o evaluación;

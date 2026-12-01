@@ -42,3 +42,7 @@ Incluye una explicación breve y honesta: se ejecuta entero en el navegador y **
 - `web/package.json` declara `"type": "module"` para que Node ejecute la prueba del motor.
 - Las pruebas nuevas de la página deben añadirse a `comprobaciones` en `.fabrica.json`.
 - Para publicar en Pages hace falta un flujo de GitHub Actions que suba la carpeta `web/` al hacer push a `main`. El modelo (`web/modelo/`) debe poder cargarse también desde otra web (el portfolio): GitHub Pages ya responde con `Access-Control-Allow-Origin: *`.
+
+## Cambios pedidos
+
+- 2026-12-01: El usuario autoriza los commits en la rama del encargo (`fabrica/001-demo-web`). Se ha añadido a `CLAUDE.md` como excepción a la norma de no guardar a mitad de sesión. La primera ronda dejó el trabajo sin commit: hay que hacer commit, pasar las comprobaciones oficiales, la revisión y la vista en el navegador.
