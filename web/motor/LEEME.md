@@ -7,7 +7,7 @@ Ejecuta el modelo entero en el navegador de quien visita la página, sin servido
 | Archivo | Qué es |
 |---|---|
 | `tokenizador.js` | Texto ↔ números (BPE por bytes, igual que el de entrenamiento) |
-| `gpt.js` | El modelo: embeddings, 6 bloques de atención y MLP, y salida. Devuelve también la atención |
+| `transformador.js` | El modelo: embeddings, 6 bloques de atención y MLP, y salida. Devuelve también la atención |
 | `generar.js` | Elegir el siguiente trozo (temperatura, top-p, penalización) y escribir trozo a trozo |
 | `pruebas/` | Comparación con PyTorch (`referencia.json` la genera `scripts/exportar_web.py`) |
 | `../modelo/` | Lo que se descarga: `pesos.bin` (27,6 MB, fp16), `modelo.json`, `tokenizador.json` (221 kB) y `evolucion.json` (errores y textos del entrenamiento cada 1.000 pasos) |
@@ -16,7 +16,7 @@ Ejecuta el modelo entero en el navegador de quien visita la página, sin servido
 
 ```js
 import { Tokenizador } from "./motor/tokenizador.js";
-import { MiniGPT } from "./motor/gpt.js";
+import { MiniGPT } from "./motor/transformador.js";
 import { generar } from "./motor/generar.js";
 
 const tok = await Tokenizador.cargar("modelo/tokenizador.json");
@@ -48,3 +48,5 @@ for await (const paso of generar(modelo, tok, "La ciudad de", {
 - **Valores por defecto recomendados** (los evaluados en `RESULTADOS.md`): temperatura 0,7, top-p 0,9 y penalización 1,2.
 - **Mapa de atención:** hay 6 capas × 6 cabezas. Una vista sencilla es la media de las cabezas de una capa, con un selector de capa.
 - **Evolución:** `evolucion.json` es una lista de `{paso, trozos_vistos, loss_train, loss_val, textos: {comienzo: texto}}`, del paso 0 (sin entrenar) al 60.000.
+
+> **Ojo con los nombres de archivo:** no llamar `gpt.js` a ningún script. Es el nombre del script de anuncios de Google (Google Publisher Tag), y los bloqueadores de anuncios lo bloquean por nombre: la demo se quedaba en negro.

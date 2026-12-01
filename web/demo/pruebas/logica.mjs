@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { Tokenizador } from "../../motor/tokenizador.js";
-import { MiniGPT } from "../../motor/gpt.js";
+import { MiniGPT } from "../../motor/transformador.js";
 import { generar } from "../../motor/generar.js";
 import { mediaCabezas, relativoAlMaximo, mayores, porcentaje, mostrarTrozo, miles, construirCurva, separarEspacioInicial } from "../logica.js";
 

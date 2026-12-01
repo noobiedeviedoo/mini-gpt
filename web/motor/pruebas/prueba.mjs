@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { Tokenizador } from "../tokenizador.js";
-import { MiniGPT } from "../gpt.js";
+import { MiniGPT } from "../transformador.js";
 import { generar } from "../generar.js";
 
 const aqui = dirname(fileURLToPath(import.meta.url));
